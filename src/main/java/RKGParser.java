@@ -76,13 +76,12 @@ public class RKGParser {
                 int rawY = (dir & 0x0F);
 
                 // Convert MKWii's 0-14 range to your UI's -7 to +7 range
-                int x = rawX - 7;
-                int y = rawY - 7;
+                double x = (rawX - 7);
+                double y = (rawY - 7);
 
-                // Decode Tricks (D-Pad)
-                boolean isTrick = (trick & 0x70) != 0;
-
-                frames.add(new InputFrame(x, y, isAccelerating, isDrifting, isItem, isTrick));
+                // Decode Tricks (1=Up, 2=Down, 3=Left, 4=Right)
+                int trickType = (trick & 0x70) >> 4;
+                frames.add(new InputFrame(x, y, isAccelerating, isDrifting, isItem, trickType));
             }
         }
         return frames;
